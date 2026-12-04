@@ -1834,7 +1834,7 @@ pub(crate) fn validity_leaf_path(field: &Field) -> Option<Vec<&str>> {
     fn is_atomic(field: &Field) -> bool {
         field.is_blob()
             || field.is_packed_struct()
-            || matches!(field.data_type(), DataType::Map(..))
+            || matches!(field.data_type(), DataType::Map(..) | DataType::Union(..))
     }
     fn walk(field: &Field, list_depth: usize) -> Option<((usize, usize), Vec<&str>)> {
         if is_atomic(field) {

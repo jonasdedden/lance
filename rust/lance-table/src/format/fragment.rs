@@ -201,7 +201,7 @@ impl DataFile {
             mapped_columns: &HashMap<i32, i32>,
             is_v2_0: bool,
         ) -> Option<lance_core::datatypes::Field> {
-            if field.is_blob() || field.is_packed_struct() {
+            if field.is_blob() || field.is_packed_struct() || field.logical_type.is_union() {
                 return mapped_columns
                     .contains_key(&field.id)
                     .then(|| field.clone());
